@@ -1,2 +1,3 @@
 # risk-it-to-the-summit
-The MFG Gambler's Jam
+game made for The MFG Gambler's Jam
+Code available in this repository
