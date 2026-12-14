@@ -1,0 +1,62 @@
+[gd_scene format=3 uid="uid://cgvb3spemsekk"]
+
+[ext_resource type="Texture2D" uid="uid://d05hk72ryigpt" path="res://Sprites/kenney_pixel-platformer/Tilemap/tilemap_packed.png" id="1_2qo34"]
+[ext_resource type="Script" uid="uid://ch1fjm0t4ay5q" path="res://Scripts/coin.gd" id="1_jgi06"]
+[ext_resource type="AudioStream" uid="uid://65628sug0ke4" path="res://Sound/freesound_gamestudio-drop-coin-384921.mp3" id="3_g537i"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_g537i"]
+atlas = ExtResource("1_2qo34")
+region = Rect2(72, 126, 18, 18)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2qo34"]
+atlas = ExtResource("1_2qo34")
+region = Rect2(198, 126, 18, 18)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_jgi06"]
+atlas = ExtResource("1_2qo34")
+region = Rect2(216, 126, 18, 18)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_g537i"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_g537i")
+}],
+"loop": true,
+"name": &"collected",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_2qo34")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_jgi06")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_h2p6v"]
+radius = 8.888888
+height = 17.777777
+
+[node name="Coin" type="Area2D" unique_id=1859527364]
+scale = Vector2(0.3, 0.3)
+script = ExtResource("1_jgi06")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=770530412]
+texture_filter = 1
+scale = Vector2(3, 3)
+sprite_frames = SubResource("SpriteFrames_g537i")
+autoplay = "default"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=2017356696]
+scale = Vector2(3, 3)
+shape = SubResource("CapsuleShape2D_h2p6v")
+
+[node name="CollectedSound" type="AudioStreamPlayer2D" parent="." unique_id=1261189008]
+stream = ExtResource("3_g537i")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

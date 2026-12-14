@@ -1,0 +1,51 @@
+[gd_scene format=3 uid="uid://bqffr7mvdudon"]
+
+[ext_resource type="Script" uid="uid://cqtit1oon6heu" path="res://Scripts/moving_platform.gd" id="1_anqd2"]
+[ext_resource type="Texture2D" uid="uid://d05hk72ryigpt" path="res://Sprites/kenney_pixel-platformer/Tilemap/tilemap_packed.png" id="2_tdwu5"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_anqd2"]
+size = Vector2(18, 10)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0773j"]
+atlas = ExtResource("2_tdwu5")
+region = Rect2(126, 126, 18, 18)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_odsga"]
+atlas = ExtResource("2_tdwu5")
+region = Rect2(108, 126, 18, 18)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_yx365"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_0773j")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_odsga")
+}],
+"loop": true,
+"name": &"Moving",
+"speed": 1.0
+}]
+
+[node name="MovingPlatform" type="CharacterBody2D" unique_id=393916302]
+scale = Vector2(2, 1)
+script = ExtResource("1_anqd2")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1032954390]
+position = Vector2(0, -12)
+scale = Vector2(3, 3)
+shape = SubResource("RectangleShape2D_anqd2")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=516727936]
+texture_filter = 1
+scale = Vector2(3, 3)
+sprite_frames = SubResource("SpriteFrames_yx365")
+animation = &"Moving"
+frame_progress = 0.6798427
+
+[node name="Timer" type="Timer" parent="." unique_id=1824975890]
+wait_time = 8.5
+autostart = true
+
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]

@@ -1,0 +1,25 @@
+[gd_scene format=3 uid="uid://5bt2cftm2dod"]
+
+[ext_resource type="Texture2D" uid="uid://cyqvd3284dt8l" path="res://Sprites/kenney_pixel-platformer/tilemap_packed.png" id="1_10d6d"]
+[ext_resource type="Script" uid="uid://e4ygomoc0vci" path="res://Scripts/ladder.gd" id="1_hojfu"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_hojfu"]
+size = Vector2(10.666667, 53.333336)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4gp4o"]
+atlas = ExtResource("1_10d6d")
+region = Rect2(164, 54, 14, 54)
+
+[node name="Ladder" type="Area2D" unique_id=1048346212]
+scale = Vector2(3, 3)
+script = ExtResource("1_hojfu")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=129641448]
+shape = SubResource("RectangleShape2D_hojfu")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=253591111]
+texture_filter = 1
+texture = SubResource("AtlasTexture_4gp4o")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
+[connection signal="body_exited" from="." to="." method="_on_body_exited"]

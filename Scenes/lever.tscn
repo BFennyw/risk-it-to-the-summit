@@ -1,0 +1,80 @@
+[gd_scene format=3 uid="uid://dgydxf8qjgioh"]
+
+[ext_resource type="Script" uid="uid://822nyshwpr14" path="res://Scripts/lever.gd" id="1_fhlr4"]
+[ext_resource type="Texture2D" uid="uid://d05hk72ryigpt" path="res://Sprites/kenney_pixel-platformer/Tilemap/tilemap_packed.png" id="1_wv1st"]
+[ext_resource type="AudioStream" uid="uid://c0v10cl5dc2oq" path="res://Sound/freesound_community-clank1-91862.mp3" id="3_jjeqf"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6kuia"]
+atlas = ExtResource("1_wv1st")
+region = Rect2(108, 54, 18, 18)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fhlr4"]
+atlas = ExtResource("1_wv1st")
+region = Rect2(72, 54, 18, 18)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_jjeqf"]
+atlas = ExtResource("1_wv1st")
+region = Rect2(90, 54, 18, 18)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_31g2e"]
+atlas = ExtResource("1_wv1st")
+region = Rect2(108, 54, 18, 18)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2ihno"]
+atlas = ExtResource("1_wv1st")
+region = Rect2(72, 54, 18, 18)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_1u0ni"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_6kuia")
+}],
+"loop": true,
+"name": &"Moved",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_fhlr4")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_jjeqf")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_31g2e")
+}],
+"loop": false,
+"name": &"Moving",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_2ihno")
+}],
+"loop": true,
+"name": &"NotMoved",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_wv1st"]
+size = Vector2(16, 15.333334)
+
+[node name="Lever" type="Area2D" unique_id=1640671688]
+scale = Vector2(3, 3)
+script = ExtResource("1_fhlr4")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=506398065]
+texture_filter = 1
+sprite_frames = SubResource("SpriteFrames_1u0ni")
+animation = &"NotMoved"
+autoplay = "NotMoved"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=276981000]
+position = Vector2(0, 2.3333335)
+shape = SubResource("RectangleShape2D_wv1st")
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="." unique_id=732315020]
+stream = ExtResource("3_jjeqf")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

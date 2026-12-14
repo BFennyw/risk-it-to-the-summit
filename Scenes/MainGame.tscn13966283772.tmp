@@ -1,0 +1,53 @@
+[gd_scene format=3 uid="uid://ceiscy08kugah"]
+
+[ext_resource type="PackedScene" uid="uid://b4bou73gk38ky" path="res://Scenes/LevelOne.tscn" id="1_frf35"]
+[ext_resource type="Script" uid="uid://e5lvgyrq8t5r" path="res://Scripts/main_game.gd" id="1_yprpe"]
+[ext_resource type="FontFile" uid="uid://dp35ea2pmtu7o" path="res://fonts/pixelade/PIXELADE.TTF" id="3_yprpe"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ybmw1"]
+bg_color = Color(0.1458033, 0.4398733, 0.99999994, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.9682575, 0.9682575, 0.9682575, 1)
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
+
+[node name="Main" type="Node2D" unique_id=963993884]
+script = ExtResource("1_yprpe")
+
+[node name="LevelRoot" parent="." unique_id=542291090 instance=ExtResource("1_frf35")]
+
+[node name="HUD" type="CanvasLayer" parent="." unique_id=212850555]
+
+[node name="ScorePanel" type="Panel" parent="HUD" unique_id=785197416]
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -80.0
+offset_right = 60.0
+offset_bottom = 60.0
+grow_horizontal = 2
+scale = Vector2(1.5, 1.5)
+size_flags_horizontal = 4
+theme_override_styles/panel = SubResource("StyleBoxFlat_ybmw1")
+
+[node name="ScoreLabel" type="Label" parent="HUD/ScorePanel" unique_id=2076738699]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -22.5
+offset_top = -11.5
+offset_right = 22.5
+offset_bottom = 11.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_fonts/font = ExtResource("3_yprpe")
+theme_override_font_sizes/font_size = 40
+text = "SCORE: 0"

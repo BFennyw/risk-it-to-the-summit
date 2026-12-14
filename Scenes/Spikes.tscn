@@ -1,0 +1,37 @@
+[gd_scene format=3 uid="uid://bubqgeihucgk4"]
+
+[ext_resource type="Texture2D" uid="uid://d05hk72ryigpt" path="res://Sprites/kenney_pixel-platformer/Tilemap/tilemap_packed.png" id="1_3gfof"]
+[ext_resource type="Script" uid="uid://crojxlmy1msgd" path="res://Scripts/spikes.gd" id="1_gwck6"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_gwck6"]
+atlas = ExtResource("1_3gfof")
+region = Rect2(144, 54, 18, 18)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_8uvme"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_gwck6")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_n70j0"]
+size = Vector2(20, 10)
+
+[node name="Spike" type="Area2D" unique_id=1208643677]
+script = ExtResource("1_gwck6")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1960315178]
+texture_filter = 1
+sprite_frames = SubResource("SpriteFrames_8uvme")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1448232724]
+position = Vector2(0, 5)
+shape = SubResource("RectangleShape2D_n70j0")
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="." unique_id=984874918]
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
